@@ -264,7 +264,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
 <body>
 
 <header class="mast gutter"><div class="inner">
-  <div class="eyebrow">AI coding plan value index · Updated as new models release · As of <time datetime="2026-11-18">November 18, 2026</time></div>
+  <div class="eyebrow">AI coding plan value index · Updated as new models release · As of <time datetime="2026-12-02">December 2, 2026</time></div>
   <h1 id="headline">What your coding plan is <strong>worth at API prices</strong></h1>
   <div class="tabbar">
     <nav class="tabs" aria-label="Views"><a href="#plans" data-v="plans">Plan value</a><a href="#models" data-v="models">Model throughput</a><a href="#games" data-v="games">In-plan value</a></nav>
@@ -306,7 +306,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
     <div class="sheet">
       <div class="toolbar">
         <div class="ctl"><label class="eyebrow" for="lab">Lab</label>
-          <select id="lab"><option value="best">All labs</option><option value="anthropic">Anthropic</option><option value="openai">OpenAI</option></select></div>
+          <select id="lab"><option value="best">All labs</option><option value="anthropic">Anthropic</option><option value="openai">OpenAI</option><option value="amazon">Amazon</option><option value="xai">xAI</option><option value="moonshot">Moonshot</option><option value="zai">Z.ai</option><option value="deepseek">DeepSeek</option></select></div>
         <div class="ctl"><label class="eyebrow" for="model">Model</label>
           <select id="model" disabled><option>Best per plan</option></select></div>
         <div class="ctl"><span class="eyebrow" id="utilLbl">Plan utilization</span>
@@ -330,7 +330,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
   <section class="method">
     <div><h2>How we measure</h2><p>We run known token volumes through each vendor's own coding tool and read the plan's quota meter as it ticks. Pricing those tokens at <b>list API rates</b> gives the dollars one point of quota is worth. Every plan is valued on one standard agentic coding mix: 95.3% cached context re-read, 4.4% new input, 0.3% output. New input on Claude plans is priced as <span data-cw="measure">the 1-hour cache write Claude Code makes (2× input)</span>, and on Kiro as a 5-minute write (1.25×).</p></div>
     <div><h2>Scaling tiers</h2><p>Anthropic and OpenAI now size tiers in proportion to price, so one measured tier sets the rest. Claude was metered on a <b>Team Premium</b> seat (6.25× Pro at $125/mo). Prices are monthly billing; a month is 52/12 weeks.</p></div>
-    <div><h2>Caveats</h2><p><b>ChatGPT</b> was metered on the $200 Pro tier with nothing else running on the account: GPT-6.2 Sol and Astra one token type at a time, valued on our standard agentic coding mix. The $500 Pro tier and Plus are scaled by price. <b>Kiro</b> sells a credit budget; its Claude 5.5 models were metered per token type and valued on the same agentic mix. "All labs" ranks each plan on its highest-value model.</p></div>
+    <div><h2>Caveats</h2><p><b>ChatGPT</b> was metered on the $200 Pro tier with nothing else running on the account: GPT-6.2 Sol and Astra one token type at a time, valued on our standard agentic coding mix. The $500 Pro tier and Plus are scaled by price. <b>Kiro</b> sells a credit budget; its current models were metered per token type and valued on the same agentic mix at each developer's list price (Amazon Bedrock's for Ergo and DeepSeek). Kiro does not cache GLM-5 or DeepSeek V3.2, and Bedrock lists no cache price for DeepSeek V3.2, so its re-read context is valued at the input price. <b>Claude Fable 5.2</b> is not yet metered on Claude plans. "All labs" ranks each plan on its highest-value model.</p></div>
   </section>
 </div>
 
@@ -398,7 +398,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
 </div>
 </div></div>
 
-<footer class="gutter"><div class="inner"><span>CapNexus · AI plan metering</span><span>Updated as new models release · Data as of <time datetime="2026-11-18">November 18, 2026</time></span></div></footer>
+<footer class="gutter"><div class="inner"><span>CapNexus · AI plan metering</span><span>Updated as new models release · Data as of <time datetime="2026-12-02">December 2, 2026</time></span></div></footer>
 
 <script>
 const M = 52/12;
@@ -410,6 +410,13 @@ const MODELS = {
   "gpt-6.2-sol":{lab:"openai",    name:"GPT-6.2 Sol"},
   "gpt-6.1-terra":{lab:"openai",  name:"GPT-6.1 Terra"},
   "gpt-6.1-sol":{lab:"openai",    name:"GPT-6.1 Sol"},
+
+  "fable-5.2":  {lab:"anthropic", name:"Claude Fable 5.2"},
+  "ergo-1.0":   {lab:"amazon",    name:"Amazon Ergo 1.0"},
+  "grok-4.7":   {lab:"xai",       name:"Grok 4.7"},
+  "kimi-k3":    {lab:"moonshot",  name:"Kimi K3"},
+  "glm-5":      {lab:"zai",       name:"GLM-5"},
+  "deepseek-3.2":{lab:"deepseek", name:"DeepSeek V3.2"},
 };
 
 const MIX = {rd:0.9528, fresh:0.0443, out:0.00294};
@@ -439,8 +446,15 @@ const KIRO = {
   "opus-5.5":  {cr:{rd:3.3167,  fresh:33.168, out:220.90}, list:{rd:0.20, fresh:4,    out:20}},
   "sonnet-5.5":{cr:{rd:2.1559,  fresh:21.559, out:143.58}, list:{rd:0.10, fresh:2,    out:10}},
   "haiku-5.5": {cr:{rd:0.11542, fresh:1.1542, out:5.770},  list:{rd:0.01, fresh:0.10, out:0.50}},
+  "fable-5.2": {cr:{rd:3.7645,  fresh:150.58, out:752.70}, list:{rd:0.20, fresh:8,    out:40}},
+  "ergo-1.0":  {cr:{rd:2.0840,  fresh:21.700, out:65.00},  list:{rd:0.03, fresh:1,    out:3}},
+  "grok-4.7":  {cr:{rd:7.3626,  fresh:29.701, out:89.04},  list:{rd:0.50, fresh:2,    out:6}, note:"prompts under 200K tokens"},
+  "kimi-k3":   {cr:{rd:4.1172,  fresh:41.688, out:207.24}, list:{rd:0.30, fresh:3,    out:15}},
+  "glm-5":     {cr:{rd:11.770,  fresh:11.769, out:37.65},  list:{rd:0.20, fresh:1,    out:3.20}, w:1, note:"no cache on Kiro"},
+  "deepseek-3.2":{cr:{rd:6.0958, fresh:6.0962, out:18.19}, list:{rd:0.62, fresh:0.62, out:1.85}, w:1, note:"no cache on Kiro or Bedrock"},
 };
-const kiroX = Object.fromEntries(Object.entries(KIRO).map(([k,m])=>[k, mixOf(withWrite(m.list,KIRO_WRITE))/mixOf(m.cr)/0.02]));
+const kiroList = m => mixOf(withWrite(m.list, m.w ?? KIRO_WRITE));
+const kiroX = Object.fromEntries(Object.entries(KIRO).map(([k,m])=>[k, kiroList(m)/mixOf(m.cr)/0.02]));
 const PLANS = [
   {v:"Anthropic", c:"--anth", plan:"Claude Ultra",         price:200, x:claudeX, src:"lin"},
   {v:"Anthropic", c:"--anth", plan:"Claude Team Premium",  price:125, x:claudeX, src:"meas"},
@@ -609,8 +623,8 @@ function gVendors(){
 
   const kMeas = typeof KIRO!=="undefined" && KIRO["sonnet-5.5"] && KIRO["sonnet-5.5"].cr;
   const kiro = kMeas
-    ? Object.entries(KIRO).map(([k,m])=>({k, name:(MODELS[k]||{name:k}).name, note:/haiku/.test(k)?"same value over 100K tokens; ratios are for prompts under 100K tokens":"",
-        list:mixOf(withWrite(m.list,KIRO_WRITE)), q:mixOf(m.cr), x:kiroX[k]}))
+    ? Object.entries(KIRO).map(([k,m])=>({k, name:(MODELS[k]||{name:k}).name, note:/haiku/.test(k)?"same value over 100K tokens; ratios are for prompts under 100K tokens":(m.note||""),
+        list:kiroList(m), q:mixOf(m.cr), x:kiroX[k]}))
     : G_CLAUDE_ROWS.map(([k,name,note])=>({k,name,note,list:CLAUDE_LIST[k].fresh,q:G_KIRO[k]}));
   return [
     {id:"claude", title:"Claude plans", c:"--anth", ref:"sonnet-5.5", unit:"Quota cost", src:"meas",
@@ -715,7 +729,7 @@ function renderGames(){
   const t=V[1].rows.find(r=>/terra/i.test(r.k));
   $("#gMethod").innerHTML = `<b>Claude</b> and <b>ChatGPT</b> rates were metered for each token type. `
     + (t&&t.prov?`GPT-6.1 Terra's output rate is not measured yet. `:"")
-    + (V[2].src==="meas"?`<b>Kiro</b> credits were metered for Opus 5.5, Sonnet 5.5 and Haiku 5.5. `:`<b>Kiro</b> rows use published multipliers and are not measured. `)
+    + (V[2].src==="meas"?`<b>Kiro</b> credits were metered for ${V[2].rows.length} current models. `:`<b>Kiro</b> rows use published multipliers and are not measured. `)
     + `Tiers other than the metered one are scaled by price.`;
 }
 renderGames();
