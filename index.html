@@ -268,18 +268,6 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
   <h1 id="headline">What your coding plan is <strong>worth at API prices</strong></h1>
   <div class="tabbar">
     <nav class="tabs" aria-label="Views"><a href="#plans" data-v="plans">Plan value</a><a href="#models" data-v="models">Model throughput</a><a href="#games" data-v="games">In-plan value</a></nav>
-    <div class="cfg" id="cfg">
-      <button type="button" class="cfg-btn" id="cfgBtn" aria-label="Settings" aria-expanded="false" aria-controls="cfgPop"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8.6" stroke-width="3" stroke-dasharray="3.377 3.377"/><circle cx="12" cy="12" r="6.2" stroke-width="2"/><circle cx="12" cy="12" r="2.1" stroke-width="2"/></svg><span class="cfg-note" id="cfgNote" hidden></span></button>
-      <div class="cfg-pop" id="cfgPop" role="dialog" aria-label="Settings" hidden>
-        <fieldset>
-          <legend>Claude cache-write value</legend>
-          <label for="cw-2"><input type="radio" name="cw" id="cw-2" value="2"><span><b>2×</b> input</span><small>The 1-hour cache Claude Code writes. Default.</small></label>
-          <label for="cw-125"><input type="radio" name="cw" id="cw-125" value="1.25"><span><b>1.25×</b> input</span><small>The 5-minute cache.</small></label>
-          <label for="cw-1"><input type="radio" name="cw" id="cw-1" value="1"><span><b>1×</b> input</span><small>Plain input price, no cache write.</small></label>
-        </fieldset>
-        <p>Sets the API price used for new input on Claude plans, which changes every Claude multiple on the Plan value and In-plan value tabs. Choose another value to compare with API use on the 5-minute cache or without caching. Kiro and ChatGPT figures do not change.</p>
-      </div>
-    </div>
   </div>
 </div></header>
 
@@ -739,22 +727,9 @@ function setClaudeWrite(a, save){
   if(!CW_TEXT[a]) a=2;
   CLAUDE_WRITE=a; Object.assign(claudeX, claudeXNow());
   document.querySelectorAll("[data-cw]").forEach(e=>{e.textContent=CW_TEXT[a][e.dataset.cw];});
-  document.querySelectorAll('input[name="cw"]').forEach(i=>{i.checked=+i.value===a;});
-  const btn=$("#cfgBtn"), note=$("#cfgNote"), off=a!==2;
-  btn.classList.toggle("changed",off); note.hidden=!off; note.textContent=off?`Claude new input at ${a}×`:"";
-  btn.setAttribute("aria-label", off?`Settings. Claude cache-write value is ${a}× input, not the default`:"Settings");
-  if(save){ try{ localStorage.setItem("pvb.claudeWrite", String(a)); }catch(_){} }
   render(); renderGames();
 }
-function cfgOpen(open){
-  $("#cfgPop").hidden=!open; $("#cfgBtn").setAttribute("aria-expanded", String(open));
-  if(open){ const c=document.querySelector('input[name="cw"]:checked'); if(c) c.focus(); }
-}
-$("#cfgBtn").onclick=()=>cfgOpen($("#cfgPop").hidden);
-$("#cfgPop").onchange=e=>{ if(e.target.name==="cw") setClaudeWrite(+e.target.value, true); };
-document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("#cfgPop").hidden){ cfgOpen(false); $("#cfgBtn").focus(); } });
-document.addEventListener("click",e=>{ if(!$("#cfgPop").hidden && !e.target.closest("#cfg")) cfgOpen(false); });
-{ let a=2; try{ a=+localStorage.getItem("pvb.claudeWrite")||2; }catch(_){} setClaudeWrite(a, false); }
+setClaudeWrite(2, false);
 </script>
 </body>
 </html>
