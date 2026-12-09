@@ -229,6 +229,8 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 .method h2{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .method p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
 .method b{color:var(--fg);font-weight:500}
+.method p.fn-note{margin-top:8px;font-size:11.5px;opacity:.85}
+sup.fn{font-size:.7em;color:var(--muted)}
 footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:860px){
@@ -316,7 +318,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
 
 
   <section class="method">
-    <div><h2>How we measure</h2><p>We run known token volumes through each vendor's own coding tool and read the plan's quota meter as it ticks. Pricing those tokens at <b>list API rates</b> gives the dollars one point of quota is worth. Every plan is valued on one standard agentic coding mix: 95.3% cached context re-read, 4.4% new input, 0.3% output. New input on Claude plans is priced as <span data-cw="measure">the 1-hour cache write Claude Code makes (2× input)</span>, and on Kiro as a 5-minute write (1.25×).</p></div>
+    <div><h2>How we measure</h2><p>We run known token volumes through each vendor's own coding tool and read the plan's quota meter as it ticks. Pricing those tokens at <b>list API rates</b> gives the dollars one point of quota is worth. Every plan is valued on one standard agentic coding mix: 95.3% cached context re-read, 4.4% new input, 0.3% output. New input is priced at each model's plain input price on every plan.<sup class="fn">*</sup></p><p class="fn-note"><small>* Claude Code and Kiro write new input to a prompt cache, which the API bills at 1.25–2× input; ChatGPT does not. We leave that premium out so every plan is priced alike. Counting it would raise the Claude and Kiro multiples.</small></p></div>
     <div><h2>Scaling tiers</h2><p>Anthropic and OpenAI now size tiers in proportion to price, so one measured tier sets the rest. Claude was metered on a <b>Team Premium</b> seat (6.25× Pro at $125/mo). Prices are monthly billing; a month is 52/12 weeks.</p></div>
     <div><h2>Caveats</h2><p><b>ChatGPT</b> was metered on the $200 Pro tier with nothing else running on the account: GPT-6.2 Sol and Astra one token type at a time, valued on our standard agentic coding mix. The $500 Pro tier and Plus are scaled by price. <b>Kiro</b> sells a credit budget; its current models were metered per token type and valued on the same agentic mix at each developer's list price (Amazon Bedrock's for Ergo). <b>Claude Fable 5.2</b> is not yet metered on Claude plans. "All labs" ranks each plan on its highest-value model.</p></div>
   </section>
@@ -379,7 +381,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
   </div>
 
   <section class="method">
-    <div><h2>One basis</h2><p>Every figure on this tab uses our <b>standard agentic coding mix</b>: 95.3% cached context re-read, 4.4% new input, 0.3% output, by tokens. List price and quota cost are each the cost of one million tokens of that mix. New input is priced as the cache write each tool makes, because that is what the same tokens would cost on the API: <span data-cw="basis">the 1-hour cache on Claude plans (2× the input price)</span>, the 5-minute cache on Kiro (1.25×), ordinary input on ChatGPT.</p></div>
+    <div><h2>One basis</h2><p>Every figure on this tab uses our <b>standard agentic coding mix</b>: 95.3% cached context re-read, 4.4% new input, 0.3% output, by tokens. List price and quota cost are each the cost of one million tokens of that mix. New input is priced at plain input on every plan, with no cache-write premium.<sup class="fn">*</sup></p></div>
     <div><h2>Reading a row</h2><p><b>List price</b> and <b>quota cost</b> are multiples of the reference model in the same plan. If the quota multiple is smaller than the list multiple, the meter charges that model less than its list price implies, and a plan dollar buys more on it. The bar is API list dollars per plan dollar at 100% use.</p></div>
     <div><h2>What is measured</h2><p id="gMethod"></p></div>
   </section>
@@ -408,8 +410,8 @@ const MODELS = {
 const MIX = {rd:0.9528, fresh:0.0443, out:0.00294};
 const mixOf = o => MIX.rd*o.rd+MIX.fresh*o.fresh+MIX.out*o.out;
 
-const PTS_PER_USD = 850*M/125, KIRO_WRITE = 1.25;
-let CLAUDE_WRITE = 2;
+const PTS_PER_USD = 850*M/125, KIRO_WRITE = 1;
+let CLAUDE_WRITE = 1;
 const PTS = {"opus-5.5":{out:23.24,rd:0.119,wr:5.92}, "sonnet-5.5":{out:15.89,rd:0.0805,wr:4.01}, "haiku-long":{out:5.39,rd:0.0270,wr:1.38}, "haiku-short":{out:1.068,rd:0.00544,wr:0.268}};
 const CLAUDE_LIST = {"opus-5.5":{rd:0.20,fresh:4,out:20}, "sonnet-5.5":{rd:0.10,fresh:2,out:10}, "haiku-long":{rd:0.05,fresh:0.50,out:2.50}, "haiku-short":{rd:0.01,fresh:0.10,out:0.50}};
 const withWrite = (l,a) => ({...l, fresh:l.fresh*a});
@@ -612,12 +614,12 @@ function gVendors(){
     : G_CLAUDE_ROWS.map(([k,name,note])=>({k,name,note,list:CLAUDE_LIST[k].fresh,q:G_KIRO[k]}));
   return [
     {id:"claude", title:"Claude plans", c:"--anth", ref:"sonnet-5.5", unit:"Quota cost", src:"meas",
-     sub:"Metered on a Team Premium seat ($125/mo) in 5-hour quota points. Other Claude tiers are scaled by price and have the same multiples."+(CLAUDE_WRITE===2?"":` New input is valued at ${CLAUDE_WRITE}× the input price, set in Settings.`), rows:claude},
+     sub:"Metered on a Team Premium seat ($125/mo) in 5-hour quota points. Other Claude tiers are scaled by price and have the same multiples.", rows:claude},
     {id:"gpt", title:"ChatGPT plans", c:"--oai", ref:"gpt-6.2-sol", unit:"Quota cost", src:"meas",
      sub:"Metered on ChatGPT Pro $200 in weekly quota points, one token type at a time. Other tiers are scaled by price.", rows:gpt},
     kMeas
     ? {id:"kiro", title:"Kiro plans", c:"--kiro", ref:"sonnet-5.5", unit:"Credit cost", src:"meas",
-       sub:"Metered in Kiro credits for each token type, at $0.02 per credit. New input is priced as a 5-minute cache write, 1.25× the input price.", rows:kiro}
+       sub:"Metered in Kiro credits for each token type, at $0.02 per credit. New input is priced at the plain input price.", rows:kiro}
     : {id:"kiro", title:"Kiro plans", c:"--kiro", ref:"sonnet-5.5", unit:"Credit rate", src:"pub",
        sub:"Kiro's published credit multipliers compared with list price ratios. These models are not metered on Kiro yet, so no dollar multiple is shown.", rows:kiro},
   ].map(v=>{
@@ -718,18 +720,8 @@ function renderGames(){
 }
 renderGames();
 
-const CW_TEXT = {
-  2:    {measure:"the 1-hour cache write Claude Code makes (2× input)", basis:"the 1-hour cache on Claude plans (2× the input price)"},
-  1.25: {measure:"a 5-minute cache write (1.25× input, set in Settings; Claude Code writes the 1-hour cache)", basis:"the 5-minute cache on Claude plans (1.25× the input price, set in Settings; Claude Code writes the 1-hour cache)"},
-  1:    {measure:"plain input (1× input, set in Settings; Claude Code writes the 1-hour cache)", basis:"ordinary input on Claude plans (1×, set in Settings; Claude Code writes the 1-hour cache)"},
-};
-function setClaudeWrite(a, save){
-  if(!CW_TEXT[a]) a=2;
-  CLAUDE_WRITE=a; Object.assign(claudeX, claudeXNow());
-  document.querySelectorAll("[data-cw]").forEach(e=>{e.textContent=CW_TEXT[a][e.dataset.cw];});
-  render(); renderGames();
-}
-setClaudeWrite(2, false);
+Object.assign(claudeX, claudeXNow());
+render(); renderGames();
 </script>
 </body>
 </html>
