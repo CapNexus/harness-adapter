@@ -266,7 +266,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
 <body>
 
 <header class="mast gutter"><div class="inner">
-  <div class="eyebrow">AI coding plan value index · Updated as new models release · As of <time datetime="2026-12-02">December 2, 2026</time></div>
+  <div class="eyebrow">AI coding plan value index · Updated as new models release · As of <time datetime="2026-12-11">December 11, 2026</time></div>
   <h1 id="headline">What your coding plan is <strong>worth at API prices</strong></h1>
   <div class="tabbar">
     <nav class="tabs" aria-label="Views"><a href="#plans" data-v="plans">Plan value</a><a href="#models" data-v="models">Model throughput</a><a href="#games" data-v="games">In-plan value</a></nav>
@@ -320,7 +320,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
   <section class="method">
     <div><h2>How we measure</h2><p>We run known token volumes through each vendor's own coding tool and read the plan's quota meter as it ticks. Pricing those tokens at <b>list API rates</b> gives the dollars one point of quota is worth. Every plan is valued on one standard agentic coding mix: 95.3% cached context re-read, 4.4% new input, 0.3% output. New input is priced at each model's plain input price on every plan.<sup class="fn">*</sup></p><p class="fn-note"><small>* Every tool writes new input to a prompt cache to some extent, but how much, and what the API would charge for it, differs by tool and is not easily compared. We leave the cache-write premium out so every plan is priced alike. Counting it would raise every plan's value, so all figures here understate actual value.</small></p></div>
     <div><h2>Scaling tiers</h2><p>Anthropic and OpenAI now size tiers in proportion to price, so one measured tier sets the rest. Claude was metered on a <b>Team Premium</b> seat (6.25× Pro at $125/mo). Prices are monthly billing; a month is 52/12 weeks.</p></div>
-    <div><h2>Caveats</h2><p><b>ChatGPT</b> was metered on the $200 Pro tier with nothing else running on the account: GPT-6.2 Sol and Astra one token type at a time, valued on our standard agentic coding mix. The $500 Pro tier and Plus are scaled by price. <b>Kiro</b> sells a credit budget; its current models were metered per token type and valued on the same agentic mix at each developer's list price (Amazon Bedrock's for Ergo). <b>Claude Fable 5.2</b> is not yet metered on Claude plans. "All labs" ranks each plan on its highest-value model.</p></div>
+    <div><h2>Caveats</h2><p>We metered GPT-6.2 Sol and GPT-6.3 Astra on <b>ChatGPT Pro $200</b> on Dec 11, 2026, one token type at a time, with nothing else running on the account. We value both on our standard agentic coding mix. OpenAI changed how GPT-6.2 models count against plan limits in December, superseding earlier GPT-6.2 figures. The $500 Pro tier and Plus are scaled by price. <b>Kiro</b> sells a credit budget; its current models were metered per token type and valued on the same agentic mix at each developer's list price (Amazon Bedrock's for Ergo). <b>Claude Fable 5.2</b> is not yet metered on Claude plans. "All labs" ranks each plan on its highest-value model.</p></div>
   </section>
 </div>
 
@@ -358,7 +358,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
 
   <section class="method">
     <div><h2>Why bytes</h2><p>The same text is about 1.5× more tokens on Claude's tokenizer than on OpenAI's, measured on nine slices of real agent transcripts (range 1.40–1.59×). Bytes of agent text don't depend on the tokenizer, so they compare across labs. We use agent-transcript text, where Claude runs about 2.3 characters per token; prose packs about 1.5× more.</p></div>
-    <div><h2>How we convert</h2><p>Plan dollars buy quota; our meters give quota per token for each model and token type. Claude uses the measured 5-hour point rates. GPT-6.2 Sol and Astra use weekly point rates measured separately for new input, cached input and output on ChatGPT Pro. GPT-6.1 Sol on Devin uses its list-price value multiple ($2 input / $0.10 cached / $10 output).</p></div>
+    <div><h2>How we convert</h2><p>Plan dollars buy quota; our meters give quota per token for each model and token type. Claude uses the measured 5-hour point rates. GPT-6.2 Sol and GPT-6.3 Astra use weekly point rates measured separately for new input, cached input and output on ChatGPT Pro $200 on Dec 11, 2026. GPT-6.1 Sol on Devin uses its list-price value multiple ($2 input / $0.10 cached / $10 output).</p></div>
     <div><h2>Caveats</h2><p>This is capacity, not work done: models differ in how much they write per task. Haiku depends on prompt size. Per-turn overhead also varies by harness.</p></div>
   </section>
 </div>
@@ -388,7 +388,7 @@ footer .inner{border-top:1px solid var(--rule);padding-block:18px 40px;font-size
 </div>
 </div></div>
 
-<footer class="gutter"><div class="inner"><span>CapNexus · AI plan metering</span><span>Updated as new models release · Data as of <time datetime="2026-12-02">December 2, 2026</time></span></div></footer>
+<footer class="gutter"><div class="inner"><span>CapNexus · AI plan metering</span><span>Updated as new models release · Data as of <time datetime="2026-12-11">December 11, 2026</time></span></div></footer>
 
 <script>
 const M = 52/12;
@@ -396,7 +396,7 @@ const MODELS = {
   "opus-5.5":   {lab:"anthropic", name:"Claude Opus 5.5"},
   "sonnet-5.5": {lab:"anthropic", name:"Claude Sonnet 5.5"},
   "haiku-5.5":  {lab:"anthropic", name:"Claude Haiku 5.5"},
-  "gpt-6.2-astra":{lab:"openai",  name:"GPT-6.2 Astra"},
+  "gpt-6.3-astra":{lab:"openai",  name:"GPT-6.3 Astra"},
   "gpt-6.2-sol":{lab:"openai",    name:"GPT-6.2 Sol"},
   "gpt-6.1-terra":{lab:"openai",  name:"GPT-6.1 Terra"},
   "gpt-6.1-sol":{lab:"openai",    name:"GPT-6.1 Sol"},
@@ -421,8 +421,8 @@ const claudeXNow = () => ({"opus-5.5":claudeMixX("opus-5.5"), "sonnet-5.5":claud
 const claudeX = claudeXNow();
 
 const GPT_ISO = {
-  "gpt-6.2-sol":  {name:"GPT-6.2 Sol",   pts:{fresh:0.1545, rd:0.00792, out:0.7337}, list:{fresh:2, rd:0.10, out:10}},
-  "gpt-6.2-astra":{name:"GPT-6.2 Astra", pts:{fresh:0.6488, rd:0.0315, out:2.9112}, list:{fresh:8, rd:0.40, out:40}},
+  "gpt-6.2-sol":  {name:"GPT-6.2 Sol",   pts:{fresh:0.2060, rd:0.01066, out:1.0735}, list:{fresh:2, rd:0.10, out:10}},
+  "gpt-6.3-astra":{name:"GPT-6.3 Astra", pts:{fresh:0.3531, rd:0.01970, out:1.6340}, list:{fresh:8, rd:0.40, out:40}},
   "gpt-6.1-terra":{name:"GPT-6.1 Terra", pts:{fresh:0.1491, rd:0.00769, out:0.6970}, list:{fresh:1, rd:0.05, out:5}},
 };
 const GPT_PTS_PER_USD = 100*M/200;
@@ -617,7 +617,7 @@ function gVendors(){
     {id:"claude", title:"Claude plans", c:"--anth", ref:"sonnet-5.5", unit:"Quota cost", src:"meas",
      sub:"Metered on a Team Premium seat ($125/mo) in 5-hour quota points. Other Claude tiers are scaled by price and have the same multiples.", rows:claude},
     {id:"gpt", title:"ChatGPT plans", c:"--oai", ref:"gpt-6.2-sol", unit:"Quota cost", src:"meas",
-     sub:"Metered on ChatGPT Pro $200 in weekly quota points, one token type at a time. Other tiers are scaled by price.", rows:gpt},
+     sub:"GPT-6.2 Sol and GPT-6.3 Astra were metered on ChatGPT Pro $200 on Dec 11, 2026, in weekly quota points. Other tiers are scaled by price.", rows:gpt},
     kMeas
     ? {id:"kiro", title:"Kiro plans", c:"--kiro", ref:"sonnet-5.5", unit:"Credit cost", src:"meas",
        sub:"Metered in Kiro credits for each token type, at $0.02 per credit. New input is priced at the plain input price.", rows:kiro}
@@ -654,9 +654,9 @@ function gTake(v,V){
     }
   }
   if(v.id==="gpt"){
-    const sol=by("gpt-6.2-sol"), as=by("gpt-6.2-astra"), t=v.rows.find(r=>/terra/i.test(r.k));
+    const sol=by("gpt-6.2-sol"), as=by("gpt-6.3-astra"), t=v.rows.find(r=>/terra/i.test(r.k));
     if(sol && as && t && t.rv<0.75){
-      return `GPT-6.2 Sol and Astra return about the same value: Astra lists at ${gRel(as.rl)} Sol's price and uses ${gRel(as.rq)} the quota. GPT-6.1 Terra lists at ${gRel(t.rl)} Sol's price and uses ${gRel(t.rq)} its quota, so a plan dollar buys ${gAbs(t.rv)} less API value on Terra than on Sol. Switching from Sol to Terra ${t.rq<1?`reduces quota use by ${gAbs(t.rq)}`:`does not reduce quota use`}.`
+      return `${as.name} lists at ${gRel(as.rl)} the price of ${sol.name} and uses ${gRel(as.rq)} the quota, returning ${gRel(as.rv)} the API value per plan dollar. GPT-6.1 Terra lists at ${gRel(t.rl)} Sol's price and uses ${gRel(t.rq)} its quota, so a plan dollar buys ${gAbs(t.rv)} less API value on Terra than on Sol. Switching from Sol to Terra ${t.rq<1?`reduces quota use by ${gAbs(t.rq)}`:`does not reduce quota use`}.`
         + (t.prov?` Terra's output rate is not measured yet. Its figure assumes output is charged like its input.`:"");
     }
   }
